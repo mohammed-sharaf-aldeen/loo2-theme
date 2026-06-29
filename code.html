@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driffle - Arabic Enhanced Edition</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&amp;family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "driffle-black": "#0C0C0C", 
+                        "driffle-layer": "#161616",
+                        "driffle-surface": "#121212",
+                        "driffle-card": "#1a1a1a",
+                        "driffle-card-hover": "#252525",
+                        "mint-green": "#00FFA3",
+                        "mint-green-hover": "#00e692",
+                        "cloud-white": "#f5f5f7",
+                        "light-gray": "#a1a1aa",
+                        "accent-red": "#ff385c",
+                        "pure-white": "#FFFFFF",
+                        "xbox-green": "#107C10",
+                        "ps-blue": "#0070D1",
+                        "nintendo-red": "#E60012",
+                        "epic-dark": "#343434",
+                        "gog-purple": "#8636a8",
+                        "subscribe-blue": "#407BFF", 
+                        "footer-bg": "#141414",
+                    },
+                    fontFamily: {
+                        sans: ["Almarai", "Tajawal", "sans-serif"],},
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-cloud-white text-driffle-black dark:bg-driffle-black dark:text-cloud-white antialiased font-sans transition-colors duration-300;
+            }
+        }
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .mint-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 163, 0.08);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }.brand-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 380px;
+        }
+        .brand-item {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .brand-item:hover {
+            transform: translateY(-5px);
+        }
+        .brand-item img {
+            width: 60%;
+            height: 60%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<header class="sticky top-0 z-50 bg-[#0C0C0C]/95 backdrop-blur-md border-b border-white/5 text-white transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+<a class="flex items-center gap-2 flex-shrink-0" href="#">
+<div class="w-9 h-9 bg-mint-green rounded flex items-center justify-center text-[#0e0e0e] font-black text-2xl">D</div>
+<span class="text-2xl font-extrabold tracking-tighter text-pure-white">driffle</span>
+</a>
+<div class="flex-1 max-w-2xl mx-4 hidden md:block">
+<div class="relative group">
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 group-focus-within:text-[#0e0e0e] transition-colors">search</span>
+</div>
+<input class="block w-full pr-12 pl-4 py-2.5 border-none rounded-full leading-5 bg-white text-[#0e0e0e] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mint-green focus:border-transparent transition-all shadow-md font-medium" placeholder="البحث عن الألعاب، بطاقات الهدايا والمزيد..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-5 text-sm font-medium">
+<button class="p-2 hover:bg-white/10 rounded-full transition-colors group text-pure-white" onclick="document.documentElement.classList.toggle('dark')" title="تبديل الوضع">
+<span class="material-symbols-outlined text-[24px]">light_mode</span>
+</button>
+<button class="p-2 hover:bg-white/10 rounded-full transition-colors relative group text-pure-white">
+<span class="material-symbols-outlined text-[24px] group-hover:text-mint-green transition-colors">shopping_cart</span>
+<span class="absolute top-1 left-1 w-2.5 h-2.5 bg-accent-red rounded-full border-2 border-[#0e0e0e]"></span>
+</button>
+<button class="p-2 hover:bg-white/10 rounded-full transition-colors group text-pure-white">
+<span class="material-symbols-outlined text-[24px] group-hover:text-mint-green transition-colors">favorite</span>
+</button>
+<button class="hidden sm:block bg-mint-green hover:bg-mint-green-hover text-[#0e0e0e] px-8 py-2 rounded-full font-bold text-sm transition-all shadow-lg shadow-mint-green/20">
+                تسجيل الدخول
+            </button>
+</div>
+</div>
+<div class="border-t border-white/5 bg-[#0C0C0C]">
+<div class="max-w-[1440px] mx-auto px-6 overflow-x-auto hide-scroll">
+<nav class="flex items-center gap-8 h-12 text-[14px] font-bold whitespace-nowrap text-pure-white">
+<a class="hover:text-mint-green flex items-center gap-1 transition-colors" href="#">الألعاب <span class="material-symbols-outlined text-[18px]">expand_more</span></a>
+<a class="hover:text-mint-green flex items-center gap-1 transition-colors" href="#">بطاقات الهدايا <span class="material-symbols-outlined text-[18px]">expand_more</span></a>
+<a class="hover:text-mint-green flex items-center gap-1 transition-colors" href="#">الاشتراكات <span class="material-symbols-outlined text-[18px]">expand_more</span></a>
+<a class="hover:text-mint-green flex items-center gap-1 transition-colors" href="#">البرامج <span class="material-symbols-outlined text-[18px]">expand_more</span></a>
+<a class="hover:text-mint-green transition-colors border-r border-white/20 pr-6 mr-2" href="#">المتجر</a>
+<a class="hover:text-mint-green transition-colors" href="#">قريباً</a>
+<a class="hover:text-mint-green text-mint-green flex items-center gap-1" href="#">وفر مع <span class="font-black italic">plus</span></a>
+</nav>
+</div>
+</div>
+</header>
+<main class="w-full">
+<section class="w-full bg-white dark:bg-driffle-black py-8 border-b border-gray-200 dark:border-white/5 transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 relative rounded-2xl overflow-hidden group shadow-2xl border border-gray-200 dark:border-white/5 h-[450px] bg-gray-100 dark:bg-driffle-card">
+<div class="absolute inset-0">
+<img alt="Game Banner" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[1.5s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLvUIQ9ShGg8b7AqvXHMlqCaef7UXjHXckJQobv6mobc4bT1mce4E7Wf5oY9TZ7wi1GffZy5zAguaUqEATf0Shw9uq5XlTDQBqzYlCYS4IgOY6KH_c_mfZ7pc9LkUHJqSCMkSA8Soe179sUwVxWFShOtbSH6FJh-BVQmTXP95fmVp6Y5FLnq7LXLH6flwTJFVbHhw5UTBL_ARkOxTWzn_IXj5AafHNdxxziXsLkrja1s8WvLD_s6DeD14ZDAgnOXxiwTqoM3M3H1sj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] via-[#0e0e0e]/40 to-transparent"></div>
+</div>
+<div class="absolute inset-0 flex flex-col items-start justify-end p-12 z-10 text-right w-full">
+<h2 class="text-4xl md:text-6xl font-black text-pure-white mb-4 tracking-tight uppercase leading-tight font-sans">OCTOPATH<br/>TRAVELER II</h2>
+<div class="bg-mint-green text-[#0e0e0e] font-bold px-4 py-1.5 text-xs mb-6 uppercase tracking-widest rounded-sm">
+                            متوفر الآن
+                        </div>
+<button class="bg-mint-green text-[#0e0e0e] hover:bg-mint-green-hover transition-all px-10 py-4 rounded-full font-black text-sm tracking-widest transform hover:scale-105 shadow-xl shadow-mint-green/20">
+                            اشتري الآن
+                        </button>
+</div>
+<button class="absolute left-6 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-mint-green hover:text-[#0e0e0e] rounded-full text-cloud-white backdrop-blur-xl transition-all border border-white/10">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-6 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-mint-green hover:text-[#0e0e0e] rounded-full text-cloud-white backdrop-blur-xl transition-all border border-white/10">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="flex flex-col gap-6 h-[450px]">
+<div class="relative flex-1 rounded-2xl overflow-hidden group border border-gray-200 dark:border-white/5 bg-gray-100 dark:bg-driffle-card">
+<img alt="Feature Game" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Mcw6iYXaejL3tTX7OOyog-amgvorx9BqtTF52i3-wqoDdy_e5bEVm8PdOgzAwBXw4qEUjEU1ubS-Ogkujqc3x-yf_1tyP1I3YlDCncuuZhRrgHNv9-M7uplGqNz7WFGEvd8EUg5nn3B4GieTdSlBP8IuqedVYM34ixfs9U9LYld3je3HCNiJA6xk45NtrVb5piVskFWXXHvABxAN0dFvLDOh9rGHh-Pp2nOonf1QZ3iD8jkjkGxo5QfyWmnyyxT3JmX4LIeAfkTx"/>
+<div class="absolute inset-0 bg-gradient-to-br from-[#0e0e0e]/90 to-transparent flex flex-col items-center justify-center p-6 text-center">
+<h3 class="text-2xl font-black text-pure-white mb-4 uppercase tracking-tighter">CODE VEIN II</h3>
+<button class="bg-white/10 hover:bg-white text-cloud-white hover:text-[#0e0e0e] px-8 py-2.5 rounded-full font-bold text-xs uppercase tracking-widest transition-all border border-white/20">طلب مسبق</button>
+</div>
+</div>
+<div class="relative flex-1 rounded-2xl overflow-hidden group border border-gray-200 dark:border-white/5 bg-gray-900 dark:bg-driffle-card">
+<img alt="PlayStation Store" class="w-full h-full object-cover opacity-20 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDysJOXTm3yNRc_8Imyb3qL-vfdCe1uc3m7TJrWrhNy7dqlyCaYHDP3a9lqnmnRgcVjnOmRKzrAnr5ITyY0WJuzwVNSFtxrKnwnlZpY7bZTJ0npthyhtjdo4qVXkWgQK-nfSjfDVItB-nI3dBpGHqVOUmObzS5rv720SKF3E9aqLNK_D5bYweq8zzDTfMvILSrBSfipM2kvQmU54R7eiCI7ASIYCNWIrb4gPhhvnKZK0TtzDj4oa04levHO7fzbCtLsSidwvCC4sTVm"/>
+<div class="absolute inset-0 flex flex-row items-center justify-between px-8">
+<div class="flex flex-col items-start z-10">
+<div class="flex items-center gap-3 text-pure-white mb-4">
+<span class="material-symbols-outlined text-mint-green text-3xl">shopping_bag</span>
+<span class="font-black text-xl tracking-tight">Game Store</span>
+</div>
+<button class="bg-white text-[#0e0e0e] px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest hover:bg-mint-green transition-colors">بطاقات الهدايا</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-cloud-white dark:bg-driffle-layer py-12 border-b border-gray-200 dark:border-white/5 transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="relative h-28 rounded-2xl overflow-hidden flex items-center bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover group cursor-pointer border border-gray-200 dark:border-white/5 mint-glow transition-all">
+<img alt="Category" class="absolute left-0 h-full w-2/3 object-cover opacity-10 dark:opacity-10 invert dark:invert-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRy0yFtcwqdWbqCeTyPDvbcY06BFR-vTUdQlg7ZqoYC05MS-79oJEUgbsN_pM6VdCVTO1kcosBl0iJHA3j8XkQUX5O1MKlXt5fy3XZ6lzpBLB3fsn6ZE8NOAfONj__k9LcjAku44WgoJnS2-fds74nQRF0GtNNvwx2GopaAnspF9K9D0s7oPEak8UCaZqU4Sb36njYc0vLWMlylN8auuly00dRGPryE8btY4c8oQOQsB3xDSTGxTXqTmkadYHa6D2D73phXexUdaAr"/>
+<div class="relative z-10 pr-8 mr-auto text-left w-full pl-8">
+<h3 class="text-driffle-black dark:text-pure-white font-black text-2xl italic uppercase tracking-tighter text-right">ROBLOX</h3>
+<div class="flex justify-end mt-2">
+<div class="bg-mint-green text-[#0e0e0e] text-[10px] font-black px-4 py-1 rounded-full uppercase">Gift Cards</div>
+</div>
+</div>
+</div>
+<div class="relative h-28 rounded-2xl overflow-hidden flex items-center bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover group cursor-pointer border border-gray-200 dark:border-white/5 mint-glow transition-all">
+<img alt="Category" class="absolute left-0 h-full w-1/2 object-cover opacity-10 dark:opacity-10 invert dark:invert-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDki_z3MKXbb7Do5Fu_40FA6_y0sqQNoMOkta1EfY8CG64ZzWYEfZEoZZPN9pICiwZ5WNLUQ7Z7SwYhH5_1WRwo4hhypr_x_KaGVOdbClCNkzHp_Vh1eYlucV3P_JomWboTfhwBu2u9DxoefJb12MfYbJCMdbNgQk5tRgcCOQxBHCHM6xqcF-2oxYuaocR-mSbCe0LDfIxZbD6VxxkiPkpb8ezwEH8aCU5Pw8X0pYq8g51wGKImlwfZN4hCozCDVIe2FLWWh2evJgDJ"/>
+<div class="relative z-10 pr-8 flex items-center gap-4 mr-auto w-full justify-end">
+<div class="text-right">
+<h3 class="text-driffle-black dark:text-pure-white font-black text-xl">Spotify</h3>
+<div class="mt-2 bg-mint-green text-[#0e0e0e] text-[10px] font-black px-4 py-1 rounded-full uppercase">Subscriptions</div>
+</div>
+<div class="bg-white dark:bg-white rounded-full p-2 shadow-lg"><img alt="Logo" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChBFOKd5PLItLBv-p6sPU-DKmldgAYlxaNAIkZwZEbDwXWAmycrNeG58x9rWGihKM1uzdyPh9NuY1JJctuLWJrl0yi2lkkdY-2cuL13RkULiPwZbA4jolBK2Si0-kqeBpEf3QHBEr4IyGTqOTnOj6s93J_qpnfMgXwWy-gwdbY54z7Ql8TakjSYzDCNAwv87GJuv-I32Us8MHC6g3kodMuoullpAK3JeE4kxndGkcEHLN889rvj2xs9b_VokhfT5oHViCb7ktRCb_b"/></div>
+</div>
+</div>
+<div class="relative h-28 rounded-2xl overflow-hidden flex items-center bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover group cursor-pointer border border-gray-200 dark:border-white/5 mint-glow transition-all">
+<img alt="Category" class="absolute left-0 h-full w-2/3 object-cover opacity-10 dark:opacity-10 invert dark:invert-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCazl5wyoZgMKRjZeP90sy8b-sQbJRE1vMR3w-5Pjv9rDO1f7NtlvgLirDO6HBJNbXQVAlja3ztAaEIgm7BGeYaAf-Z0A6Wv_t8Mzx86v9uAPU06lw6Fe1ua0Imclgg8OrUbiuTW5DmJ6x5TLae_DhO-Q5c-BwwQFRz9eA7oxCfVB2ye0VFYNbGtNHMKad2afPhBEEcUd4FJfw3UEX3xoFenNv_4ukITzSV1q1x79uSX4hTchEZXvl6pcHkXNoNo443RjlSM6HH1ZBD"/>
+<div class="relative z-10 pr-8 flex items-center gap-4 mr-auto w-full justify-end">
+<div class="text-right">
+<h3 class="text-driffle-black dark:text-pure-white font-black text-xl uppercase">Gaming Pass</h3>
+<div class="mt-2 bg-mint-green text-[#0e0e0e] text-[10px] font-black px-4 py-1 rounded-full uppercase">Subscriptions</div>
+</div>
+<div class="bg-gray-200 dark:bg-white/10 rounded-full p-2 border border-transparent dark:border-white/10">
+<span class="material-symbols-outlined text-driffle-black dark:text-pure-white text-3xl">sports_esports</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-white dark:bg-driffle-black py-16 border-b border-gray-200 dark:border-white/5 transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-black text-driffle-black dark:text-pure-white tracking-tight">تم عرضها مؤخراً</h2>
+<div class="flex gap-3">
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center text-driffle-black dark:text-cloud-white hover:bg-mint-green hover:border-mint-green hover:text-[#0e0e0e] transition-all">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center text-driffle-black dark:text-cloud-white hover:bg-mint-green hover:border-mint-green hover:text-[#0e0e0e] transition-all">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsbC9Ll99pRqSMvDK2JYUualOMgBMRfPwZHFmdJEEw-6T5hfN0Vg7LNrrFZfWw2XPJzCLeQbkeP45FZG6ZHhC1W0W7wmqpXXQKnMMko6aHwSYeDuuan4hARJqzplQ_SfSixem3pF08iB0l0ijAkjME63_qNv1J41lp0z1hkvsLCGaszdxzuTMoB-h7vK0E6vFA9dkqK_h_D6EWjocVVqIXqJsjBgUk_qKrd12XysI-Bkcuil37S15t_bA5oEAR3wqgDrvKoXJksm7c"/>
+<div class="absolute top-2 right-2 bg-[#0e0e0e]/80 backdrop-blur-md text-cloud-white text-[8px] font-black px-2 py-0.5 rounded border border-white/10">GLOBAL</div>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-44%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Minecraft Java and Bedrock Edition (Global)</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black uppercase mb-1">Global Key</div>
+<div class="flex items-center justify-between">
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">1,935.76 ر.س</div>
+<span class="material-symbols-outlined text-mint-green text-lg opacity-0 group-hover:opacity-100 transition-opacity">add_shopping_cart</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Fmos3yxp_xu_k0XU_aR3M_fgStuisuXTRvhGJ4Ogz7hbLHP9jrdg5TLuxgm2VmpgMq0-bLUIjENGZBdcuhMuHO8PK87LJKudwatJN6UFzoR3ys23rH9isOo1WNhuOkccEYvyzOSeWfIWSqXv2UyaTbJMtLzONIq1dCLEVZKJx7eWRcrD1tyjWTE8MGKKDGhd0ww7mhX7zaTAMW8BE6goS-VPrAeqmbFd__YcqqgE3t5Dlg5MWOSQtNN9PzBN80gRQ5vNwbSCivkP"/>
+<div class="absolute top-2 right-2 bg-[#0e0e0e]/80 backdrop-blur-md text-cloud-white text-[8px] font-black px-2 py-0.5 rounded border border-white/10">GLOBAL</div>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-80%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">EA SPORTS FC 26 (Global) (PC) - Steam</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black uppercase mb-1">Global Key</div>
+<div class="flex items-center justify-between">
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">2,068.84 ر.س</div>
+<span class="material-symbols-outlined text-mint-green text-lg opacity-0 group-hover:opacity-100 transition-opacity">add_shopping_cart</span>
+</div>
+</div>
+</div>
+<div class="bg-gray-100 dark:bg-driffle-card rounded-xl p-3 border border-gray-200 dark:border-white/5 opacity-60 group grayscale flex flex-col h-full">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpAdY09gH7Z6NDCwq3t1BggxFNc66s8NTLpQqjc283eQ6qetvYaeik3BRvOT03WBmswAaYA05MhUMaNNOuN7MBZb_IBFbmCRx-gjVRPAVyPS1zd7Ec1h-gEn3-2nqSFpFqVgOtQbVdsG_ak0YezcMa8bfZLSKmQLte07mYp546H5NOwMWdpPyF07QrHoU83URwIBRO5RR96Qv-oulGxz10PjQHobVGqBoTNemUzgHV0X1_tCfH_8Hi2HpwbShjJx5EGmqsOH7PMXN-"/>
+<div class="absolute inset-0 bg-[#0e0e0e]/60 flex items-center justify-center p-4">
+<button class="bg-white/10 backdrop-blur-md text-cloud-white text-[10px] font-black px-3 py-2 rounded-full border border-white/20 hover:bg-mint-green hover:text-[#0e0e0e] transition-colors">بلغني عند التوفر</button>
+</div>
+</div>
+<h3 class="font-bold text-xs text-gray-500 dark:text-light-gray line-clamp-2 min-h-[32px] mb-2">Game Pass Premium Trial</h3>
+<div class="mt-auto">
+<div class="font-black text-sm text-accent-red">نفدت الكمية</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRGMDNpPEhs404nFVSzLlDhzMsdqfxKNQu7O2PsApe49J0nLl-Q9OCZUGKy2cHdBmCpbgg6e9y6U4FMjVGBQjRwDi38HOuyoVK4fKb0DXQDSO0GsrMu3ci0V6K9UhQhlN-tgnUA2x98b5gWQQtzYZpu_qw4WkZfEXPHwc2M6TQhb2UhOxjTiUDeTuB56Rk51hDrEV0H-dYf4VjhN16qY0wW6Ladaw0cozpI-aphwUeMEW5Bqc7sywCsapADdzwNoOdxxS9q4flNi0T"/>
+<div class="absolute top-2 right-2 bg-[#0e0e0e]/80 backdrop-blur-md text-cloud-white text-[8px] font-black px-2 py-0.5 rounded border border-white/10">GLOBAL</div>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-32%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">ARC Raiders (Global) (PC) - Steam</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black uppercase mb-1">Global Key</div>
+<div class="flex items-center justify-between">
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">4,134.66 ر.س</div>
+<span class="material-symbols-outlined text-mint-green text-lg opacity-0 group-hover:opacity-100 transition-opacity">add_shopping_cart</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLvUIQ9ShGg8b7AqvXHMlqCaef7UXjHXckJQobv6mobc4bT1mce4E7Wf5oY9TZ7wi1GffZy5zAguaUqEATf0Shw9uq5XlTDQBqzYlCYS4IgOY6KH_c_mfZ7pc9LkUHJqSCMkSA8Soe179sUwVxWFShOtbSH6FJh-BVQmTXP95fmVp6Y5FLnq7LXLH6flwTJFVbHhw5UTBL_ARkOxTWzn_IXj5AafHNdxxziXsLkrja1s8WvLD_s6DeD14ZDAgnOXxiwTqoM3M3H1sj"/>
+<div class="absolute top-2 right-2 bg-[#0e0e0e]/80 backdrop-blur-md text-cloud-white text-[8px] font-black px-2 py-0.5 rounded border border-white/10">GLOBAL</div>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-14%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Elden Ring Shadow of the Erdtree</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black uppercase mb-1">Global Key</div>
+<div class="flex items-center justify-between">
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">3,800.00 ر.س</div>
+<span class="material-symbols-outlined text-mint-green text-lg opacity-0 group-hover:opacity-100 transition-opacity">add_shopping_cart</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaOxiqDXSilQHkf-DZkr4OWrHM4MxxBtfDNTyO6R6Hd4UFYzaPwPNBX3ZkDrNd24XGdk0pryINjvdVVD30wpjNP6-Yg2-1nUc14AFBJ_3EJqWH2u2Yy8Er5qAxkM3ramTuA1gmrVLh6gzLqRQxdSALkdmT8WbNJet6Mp0PlYn62FPG9QxRsZ9DGecLW0_pPjaRrOsFavSuM1xgnNPd8RpX1oTtC-PnAANS4ykbhPqmVVmL0CK-T0V6IcKrDe1l0bvzyEyzHwj__VSq"/>
+<div class="absolute top-2 right-2 bg-[#0e0e0e]/80 backdrop-blur-md text-cloud-white text-[8px] font-black px-2 py-0.5 rounded border border-white/10">GLOBAL</div>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-58%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Ready or Not (Global) (PC) - Steam</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black uppercase mb-1">Global Key</div>
+<div class="flex items-center justify-between">
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">3,160.73 ر.س</div>
+<span class="material-symbols-outlined text-mint-green text-lg opacity-0 group-hover:opacity-100 transition-opacity">add_shopping_cart</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-cloud-white dark:bg-driffle-layer py-16 border-b border-gray-200 dark:border-white/5 transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-black text-driffle-black dark:text-pure-white tracking-tight">استكشف حسب المنصات</h2>
+<div class="flex gap-2">
+<a class="text-xs text-mint-green font-bold hover:underline" href="#">عرض الكل</a>
+</div>
+</div>
+<div class="overflow-x-auto hide-scroll pb-4 -mx-6 px-6">
+<div class="flex gap-4 min-w-max">
+<a class="w-48 h-24 bg-[#ff4747] rounded-lg flex items-center justify-center group hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-lg" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+<span class="text-white font-black text-xl z-10 flex gap-2 items-center"><span class="material-symbols-outlined text-3xl">play_circle</span> Play</span>
+</a>
+<a class="w-48 h-24 bg-[#0070D1] rounded-lg flex items-center justify-center group hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-lg" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+<span class="text-white font-black text-xl z-10 flex gap-2 items-center"><svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M23.666 12.553c.123 2.181-1.003 3.535-2.73 3.535-3.411 0-5.756-3.79-5.756-3.79s-.996 1.15-2.484 1.15c-1.312 0-2.34-1.127-2.34-1.127s.823 3.486-3.738 3.486c-1.574 0-2.793-1.077-2.793-2.617 0-1.282.906-2.18 2.05-2.18 2.316 0 4.103 2.462 4.103 2.462s2.052-3.873 7.31-3.873c1.615 0 2.923.667 3.513 1.59.333-.282.436-.718.436-.718s-2.513-3.692-9.667-3.692c-5.513 0-8.923 3.36-9.872 4.41C.652 12.375.037 13.913 0 15.682c-.025 1.257.385 1.95.846 2.308.282.23.692.205.897-.103.18-.282.077-.667-.102-.897-.616-.846-.487-2.36-.077-3.077.308.154 1.795.872 3.103 2.975.256.41.743.513 1.102.256.36-.256.436-.77.18-1.103-.23-.308-.436-.59-.615-.846.615-.462 2.615-1.924 5.308-1.924 2.154 0 3.795.95 4.77 1.642.025.36.076.692.179 1.026.18.667.77.95 1.308.795.46-.154.77-.615.692-1.077-.103-.59-.385-2.13-1.923-3.616zm-17.795 2.18c-.64 0-1.05-.513-1.05-1.077 0-.538.41-1.025.923-1.025.59 0 1.05.513 1.05 1.077 0 .564-.46 1.025-.923 1.025z"></path></svg> Steam</span>
+</a>
+<a class="w-48 h-24 bg-[#107C10] rounded-lg flex items-center justify-center group hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-lg" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+<span class="text-white font-black text-xl z-10 flex gap-2 items-center"><svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12.003 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2.92 19.333l-2.022-3.875 1.954-1.184 1.983 3.864-1.915 1.195zm7.747-3.84l-2.046 3.832-1.89-1.22 2.016-3.8 1.92 1.188zm-3.856-4.524l-1.947 1.18-2.043-3.824 1.905-1.213 2.085 3.857zm5.558-5.385l-1.85 3.93-1.93-1.173 1.815-3.957 1.966 1.2zm-12.96 2.768l-1.86-3.923 1.972-1.163 1.823 3.943-1.935 1.143z"></path></svg> XBOX</span>
+</a>
+<a class="w-48 h-24 bg-[#00439c] rounded-lg flex items-center justify-center group hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-lg" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+<span class="text-white font-black text-xl z-10 flex gap-2 items-center"><svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M23.996 11.23a13.344 13.344 0 00-2.318-3.978 13.523 13.523 0 00-6.196-4.27 13.437 13.437 0 00-9.284.582 13.504 13.504 0 00-5.836 5.617 13.553 13.553 0 00-.362 9.477c.307 1.127.766 2.203 1.365 3.203l.063.102.586-.34c2.812-1.637 5.629-3.266 8.441-4.903a.56.56 0 00.227-.27c.39-1.078.691-2.18 1.117-3.25l-5.695 3.305c-.172.101-.395.039-.496-.133l-.782-1.347c-.101-.176-.043-.403.129-.504l5.692-3.305c.426-1.07.726-2.172 1.117-3.25.043-.113.125-.21.23-.273l2.426-1.406c.172-.102.395-.04.496.133l.781 1.347c.102.176.043.403-.129.504l-2.426 1.406a.547.547 0 00-.23.274c-.39 1.078-.692 2.18-1.117 3.25l5.695-3.305c.172-.101.395-.039.496.133l.781 1.348c.102.175.043.402-.129.504l-5.69 3.304c-.426 1.07-.727 2.172-1.117 3.25a.555.555 0 00-.23.274l-2.426 1.406c-.172.102-.395.04-.496-.133l-.782-1.348c-.101-.175-.043-.402.13-.503l2.425-1.407a.555.555 0 00.23-.273c.39-1.078.692-2.18 1.117-3.25l-8.46 4.91a.574.574 0 00-.27.317 13.255 13.255 0 0013.938 1.832c2.062-.918 3.867-2.348 5.25-4.156a13.398 13.398 0 002.508-5.742z"></path></svg> PlayStation</span>
+</a>
+<a class="w-48 h-24 bg-[#E60012] rounded-lg flex items-center justify-center group hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-lg" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+<span class="text-white font-black text-xl z-10 flex gap-2 items-center"><svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M0 4.672v14.664h5.602c3.085 0 5.601-2.515 5.601-5.597V10.27c0-3.086-2.516-5.602-5.6-5.602H0zm3.086 4.414c.85 0 1.543.69 1.543 1.543 0 .851-.692 1.543-1.543 1.543-.852 0-1.543-.692-1.543-1.543 0-.852.69-1.543 1.543-1.543zm12.336-4.414c-3.086 0-5.602 2.516-5.602 5.602v3.468c0 3.082 2.516 5.598 5.602 5.598H24V4.672h-8.578zm2.53 10.422c-.85 0-1.542-.692-1.542-1.543 0-.852.69-1.543 1.542-1.543.852 0 1.544.691 1.544 1.543 0 .851-.692 1.543-1.544 1.543z"></path></svg> Nintendo</span>
+</a>
+<a class="w-48 h-24 bg-gray-800 dark:bg-[#2a2a2a] rounded-lg flex items-center justify-center group hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-lg border border-gray-200 dark:border-white/10" href="#">
+<div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
+<span class="text-white font-black text-xl z-10 uppercase flex gap-2 items-center"><span class="material-symbols-outlined text-3xl">more_horiz</span> Other</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-white dark:bg-driffle-black py-16 border-b border-gray-200 dark:border-white/5 transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-black text-driffle-black dark:text-pure-white tracking-tight">الأكثر مبيعاً</h2>
+<div class="flex gap-3">
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center text-driffle-black dark:text-cloud-white hover:bg-mint-green hover:border-mint-green hover:text-[#0e0e0e] transition-all">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center text-driffle-black dark:text-cloud-white hover:bg-mint-green hover:border-mint-green hover:text-[#0e0e0e] transition-all">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3jlUtKXJ-8mF_vWMi2Q1XjL6Mf_KqWhJs6eeyl35C-85U-Ad28EgT9euBIfNCZ16IWoFSB8oOKivk3ZcecdbTq10VoRq98xoQUemcZbnEi6vRhNIkoMqcRxb15R0GcqcY6Myv9_ZdeNCSAdOeyUhdV5HbY8VoEYmjFjvqo20IBO9XynM0JNHuxhUnO4yZ5jxG43-DUnelewRDYXbm1_GzzRuxGAj_X0Vy8qz_LP3QBooAbQTGiaGt3oB99_ntyY3rmpl-mk5qAzcH"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-49%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Roblox - 200 Robux (Global)</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">GIFT CARD</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">420.42 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkSJXnqscR7y5Mv8Ww83yIcN68eB6426ATR8lAZEmmoOtSR3zLMSihidW8Rio2KHD2wAoWOo3LJYwsewQCX9E4RSIk6Y0i3KMoDdgYb1xlINhw0G5ewJ0Pd2j0hcAIno1HlbnCFIjD8P7GrAtyWmjpkmfehol19Z8FXInGG3N0BBh-DgbWhNE0-OhDgei8ZIny-X9QHVWeUwgxsMhXqHTff3c7y25cLhZZkF6dEYmFuZ199kPcjv4HDURuZno1s7JsNq1v2KvSxFDt"/>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Tabletop Simulator (Global)</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">STEAM GIFT</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">491.50 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYMErB7_FTx_sns88OSKRSutgWTcIN4RXDtUOa6nxWh9k2QUL10HyTDrfnKnnuwTimYKNq-zpJRjNW_zUhZaVtYoDnW3QWfa7bvUom-hZVxHB6a-zYjVTHdarrDyfgpb9gu-MlyXiEtXEtz2irXOroLlxQ0fN3XDQifcY8ws5mpWXKtc3ppkWro0jTbXgvifkNQ8bi8xHQ8K3hDwv9yhagqE3rvG2EcsbOxB0hE9Q1YTnrP6TbCwiO_8FM4WMIVqXcceDRFvhBet4A"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-73%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">No Man's Sky (Global) - Steam</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">DIGITAL KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">2,366.77 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABVrUtEgW7vVYaKszZ5QocZikbiqTGuod3SxYA1zAzSumals6oiY6Ol6Jt5I3aq3P6DPd2_jnQfAihw8gfayXBSb_Oi4W6Bblj42DFGv4HBpNzToFseB_ydwjDoCUfRliNZNih7nPd46lXU2xbPPJ84npXssAiu7d74oRi14R2KhVDRn_iVNKodOn3NWRmfZejRw6czHCuBLuvoC77i4Me5y_MxWeALPTyK11qNef-L4omtCWbXaDCORD-MDZ4xxnP7Y9OGS3lJICF"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-80%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">EA SPORTS FC 26 - PC Digital</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">STEAM KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">2,068.84 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsbC9Ll99pRqSMvDK2JYUualOMgBMRfPwZHFmdJEEw-6T5hfN0Vg7LNrrFZfWw2XPJzCLeQbkeP45FZG6ZHhC1W0W7wmqpXXQKnMMko6aHwSYeDuuan4hARJqzplQ_SfSixem3pF08iB0l0ijAkjME63_qNv1J41lp0z1hkvsLCGaszdxzuTMoB-h7vK0E6vFA9dkqK_h_D6EWjocVVqIXqJsjBgUk_qKrd12XysI-Bkcuil37S15t_bA5oEAR3wqgDrvKoXJksm7c"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-44%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Minecraft Java (Global)</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">1,935.76 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLvUIQ9ShGg8b7AqvXHMlqCaef7UXjHXckJQobv6mobc4bT1mce4E7Wf5oY9TZ7wi1GffZy5zAguaUqEATf0Shw9uq5XlTDQBqzYlCYS4IgOY6KH_c_mfZ7pc9LkUHJqSCMkSA8Soe179sUwVxWFShOtbSH6FJh-BVQmTXP95fmVp6Y5FLnq7LXLH6flwTJFVbHhw5UTBL_ARkOxTWzn_IXj5AafHNdxxziXsLkrja1s8WvLD_s6DeD14ZDAgnOXxiwTqoM3M3H1sj"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-14%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Shadow of Erdtree</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">PREMIUM KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">3,800.00 ر.س</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-cloud-white dark:bg-driffle-layer py-16 border-b border-gray-200 dark:border-white/5 transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-black text-driffle-black dark:text-pure-white tracking-tight">اكتشف الألعاب حسب الفئة</h2>
+</div>
+<div class="overflow-x-auto hide-scroll pb-4 -mx-6 px-6">
+<div class="flex gap-4 min-w-max">
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">stadia_controller</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">Simulation</span>
+</a>
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">groups</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">MMO</span>
+</a>
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">videogame_asset</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">Platformer</span>
+</a>
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">mouse</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">Point &amp; Click</span>
+</a>
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">extension</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">Puzzle</span>
+</a>
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">sports_motorsports</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">Racing</span>
+</a>
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">swords</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">RPG</span>
+</a>
+<a class="w-36 h-28 bg-gray-200 dark:bg-[#2a2a2a] rounded-xl flex flex-col items-center justify-center gap-3 group hover:bg-gray-300 dark:hover:bg-[#333] hover:scale-105 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-3xl text-gray-700 dark:text-white/90">sports_soccer</span>
+<span class="text-driffle-black dark:text-white font-bold text-sm">Sports</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-white dark:bg-driffle-black py-16 border-b border-gray-200 dark:border-white/5 transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-3xl font-black text-driffle-black dark:text-pure-white tracking-tight">مقترح لك</h2>
+<div class="flex gap-3">
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center text-driffle-black dark:text-cloud-white hover:bg-mint-green hover:border-mint-green hover:text-[#0e0e0e] transition-all">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center text-driffle-black dark:text-cloud-white hover:bg-mint-green hover:border-mint-green hover:text-[#0e0e0e] transition-all">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3jlUtKXJ-8mF_vWMi2Q1XjL6Mf_KqWhJs6eeyl35C-85U-Ad28EgT9euBIfNCZ16IWoFSB8oOKivk3ZcecdbTq10VoRq98xoQUemcZbnEi6vRhNIkoMqcRxb15R0GcqcY6Myv9_ZdeNCSAdOeyUhdV5HbY8VoEYmjFjvqo20IBO9XynM0JNHuxhUnO4yZ5jxG43-DUnelewRDYXbm1_GzzRuxGAj_X0Vy8qz_LP3QBooAbQTGiaGt3oB99_ntyY3rmpl-mk5qAzcH"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-49%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Roblox - 200 Robux (Global)</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">GIFT CARD</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">420.42 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkSJXnqscR7y5Mv8Ww83yIcN68eB6426ATR8lAZEmmoOtSR3zLMSihidW8Rio2KHD2wAoWOo3LJYwsewQCX9E4RSIk6Y0i3KMoDdgYb1xlINhw0G5ewJ0Pd2j0hcAIno1HlbnCFIjD8P7GrAtyWmjpkmfehol19Z8FXInGG3N0BBh-DgbWhNE0-OhDgei8ZIny-X9QHVWeUwgxsMhXqHTff3c7y25cLhZZkF6dEYmFuZ199kPcjv4HDURuZno1s7JsNq1v2KvSxFDt"/>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Tabletop Simulator (Global)</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">STEAM GIFT</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">491.50 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYMErB7_FTx_sns88OSKRSutgWTcIN4RXDtUOa6nxWh9k2QUL10HyTDrfnKnnuwTimYKNq-zpJRjNW_zUhZaVtYoDnW3QWfa7bvUom-hZVxHB6a-zYjVTHdarrDyfgpb9gu-MlyXiEtXEtz2irXOroLlxQ0fN3XDQifcY8ws5mpWXKtc3ppkWro0jTbXgvifkNQ8bi8xHQ8K3hDwv9yhagqE3rvG2EcsbOxB0hE9Q1YTnrP6TbCwiO_8FM4WMIVqXcceDRFvhBet4A"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-73%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">No Man's Sky (Global) - Steam</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">DIGITAL KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">2,366.77 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABVrUtEgW7vVYaKszZ5QocZikbiqTGuod3SxYA1zAzSumals6oiY6Ol6Jt5I3aq3P6DPd2_jnQfAihw8gfayXBSb_Oi4W6Bblj42DFGv4HBpNzToFseB_ydwjDoCUfRliNZNih7nPd46lXU2xbPPJ84npXssAiu7d74oRi14R2KhVDRn_iVNKodOn3NWRmfZejRw6czHCuBLuvoC77i4Me5y_MxWeALPTyK11qNef-L4omtCWbXaDCORD-MDZ4xxnP7Y9OGS3lJICF"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-80%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">EA SPORTS FC 26 - PC Digital</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">STEAM KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">2,068.84 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsbC9Ll99pRqSMvDK2JYUualOMgBMRfPwZHFmdJEEw-6T5hfN0Vg7LNrrFZfWw2XPJzCLeQbkeP45FZG6ZHhC1W0W7wmqpXXQKnMMko6aHwSYeDuuan4hARJqzplQ_SfSixem3pF08iB0l0ijAkjME63_qNv1J41lp0z1hkvsLCGaszdxzuTMoB-h7vK0E6vFA9dkqK_h_D6EWjocVVqIXqJsjBgUk_qKrd12XysI-Bkcuil37S15t_bA5oEAR3wqgDrvKoXJksm7c"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-44%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Minecraft Java (Global)</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">1,935.76 ر.س</div>
+</div>
+</div>
+<div class="bg-white dark:bg-driffle-card hover:bg-gray-50 dark:hover:bg-driffle-card-hover rounded-xl p-3 border border-gray-200 dark:border-white/5 hover:border-mint-green/50 transition-all group cursor-pointer mint-glow flex flex-col h-full shadow-lg dark:shadow-none">
+<div class="relative rounded-lg overflow-hidden aspect-[3/4] mb-3">
+<img alt="Product" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLvUIQ9ShGg8b7AqvXHMlqCaef7UXjHXckJQobv6mobc4bT1mce4E7Wf5oY9TZ7wi1GffZy5zAguaUqEATf0Shw9uq5XlTDQBqzYlCYS4IgOY6KH_c_mfZ7pc9LkUHJqSCMkSA8Soe179sUwVxWFShOtbSH6FJh-BVQmTXP95fmVp6Y5FLnq7LXLH6flwTJFVbHhw5UTBL_ARkOxTWzn_IXj5AafHNdxxziXsLkrja1s8WvLD_s6DeD14ZDAgnOXxiwTqoM3M3H1sj"/>
+<div class="absolute bottom-2 left-2 bg-accent-red text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg">-14%</div>
+</div>
+<h3 class="font-bold text-xs text-driffle-black dark:text-pure-white line-clamp-2 min-h-[32px] mb-2 leading-relaxed">Shadow of Erdtree</h3>
+<div class="mt-auto">
+<div class="text-[9px] text-mint-green font-black mb-1">PREMIUM KEY</div>
+<div class="font-black text-sm text-driffle-black dark:text-pure-white">3,800.00 ر.س</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-cloud-white dark:bg-driffle-layer py-16 overflow-hidden transition-colors duration-300">
+<div class="max-w-[1440px] mx-auto px-6">
+<div class="flex flex-col md:flex-row-reverse items-center justify-between gap-12">
+<div class="w-full md:w-1/2 text-right">
+<h2 class="text-3xl md:text-5xl font-black text-driffle-black dark:text-pure-white mb-4 tracking-tight leading-tight">اشترك في نشرتنا الإخبارية واحصل على تحديثات حول أفضل الصفقات!</h2>
+<div class="flex flex-col sm:flex-row gap-4 mt-8">
+<input class="w-full px-6 py-3.5 rounded-lg border border-gray-200 dark:border-none bg-white text-driffle-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-subscribe-blue" placeholder="أدخل بريدك الإلكتروني" type="email"/>
+<button class="bg-subscribe-blue hover:bg-blue-600 text-white font-bold px-8 py-3.5 rounded-lg transition-colors whitespace-nowrap">اشترك</button>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-xs mt-4 leading-relaxed">
+                        بالاشتراك، أنت توافق على تلقي اتصالات تجارية من Driffle.com عبر البريد الإلكتروني، بما في ذلك التحديثات المخصصة حول المنتجات والخدمات المعروضة في سوق Driffle.
+                    </p>
+<a class="inline-flex items-center gap-1 text-subscribe-blue dark:text-white text-sm font-bold mt-2 hover:underline" href="#">المزيد <span class="material-symbols-outlined text-sm">chevron_left</span></a>
+</div>
+<div class="w-full md:w-1/2 flex justify-center md:justify-start">
+<div class="brand-grid">
+<div class="brand-item bg-[#00439c]"><span class="material-symbols-outlined text-4xl text-white">sports_esports</span></div>
+<div class="brand-item bg-black text-white font-black text-xs md:text-sm tracking-tighter flex items-center justify-center">NETFLIX</div>
+<div class="brand-item bg-[#107C10]"><span class="material-symbols-outlined text-4xl text-white">stadia_controller</span></div>
+<div class="brand-item bg-[#1DB954]"><span class="material-symbols-outlined text-4xl text-black">graphic_eq</span></div>
+<div class="brand-item bg-gray-900 overflow-hidden relative">
+<img alt="Game Art" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLvUIQ9ShGg8b7AqvXHMlqCaef7UXjHXckJQobv6mobc4bT1mce4E7Wf5oY9TZ7wi1GffZy5zAguaUqEATf0Shw9uq5XlTDQBqzYlCYS4IgOY6KH_c_mfZ7pc9LkUHJqSCMkSA8Soe179sUwVxWFShOtbSH6FJh-BVQmTXP95fmVp6Y5FLnq7LXLH6flwTJFVbHhw5UTBL_ARkOxTWzn_IXj5AafHNdxxziXsLkrja1s8WvLD_s6DeD14ZDAgnOXxiwTqoM3M3H1sj"/>
+</div>
+<div class="brand-item bg-[#0070D1] flex items-center justify-center">
+<span class="font-black text-white text-lg">PS</span>
+</div>
+<div class="brand-item bg-[#171a21]"><span class="material-symbols-outlined text-4xl text-white">joystick</span></div>
+<div class="brand-item bg-[#E60012] relative overflow-hidden">
+<img alt="Nintendo" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRy0yFtcwqdWbqCeTyPDvbcY06BFR-vTUdQlg7ZqoYC05MS-79oJEUgbsN_pM6VdCVTO1kcosBl0iJHA3j8XkQUX5O1MKlXt5fy3XZ6lzpBLB3fsn6ZE8NOAfONj__k9LcjAku44WgoJnS2-fds74nQRF0GtNNvwx2GopaAnspF9K9D0s7oPEak8UCaZqU4Sb36njYc0vLWMlylN8auuly00dRGPryE8btY4c8oQOQsB3xDSTGxTXqTmkadYHa6D2D73phXexUdaAr"/>
+<span class="relative z-10 material-symbols-outlined text-4xl text-white">videogame_asset</span>
+</div>
+<div class="brand-item bg-black flex flex-col justify-center items-center"><span class="material-symbols-outlined text-3xl text-white">change_history</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-footer-bg text-white border-t border-white/5 font-sans transition-colors duration-300">
+<div class="border-b border-white/5 py-4">
+<div class="max-w-[1440px] mx-auto px-6 flex items-center gap-4">
+<span class="text-sm font-bold text-gray-400">الدفع عبر</span>
+<div class="flex items-center gap-3">
+<span class="font-black italic text-white text-lg tracking-tighter">VISA</span>
+<div class="flex -space-x-1">
+<div class="w-3 h-3 rounded-full bg-red-500"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+</div>
+<span class="text-blue-500 font-bold text-xs uppercase border border-blue-500 px-1 rounded">Amex</span>
+</div>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto px-6 py-12">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+<div class="space-y-4">
+<h3 class="font-bold text-white text-lg">الشركة</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li><a class="hover:text-white transition-colors" href="#">من نحن</a></li>
+<li><a class="hover:text-white transition-colors" href="#">اتصل بنا</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-white text-lg">شراء</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li><a class="hover:text-white transition-colors" href="#">المجموعات</a></li>
+<li><a class="hover:text-white transition-colors" href="#">قائمة المنتجات</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-white text-lg">مساعدة</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li><a class="hover:text-white transition-colors" href="#">أدلة التفعيل</a></li>
+<li><a class="hover:text-white transition-colors" href="#">إنشاء تذكرة</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-white text-lg">المجتمع</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li><a class="hover:text-white transition-colors" href="#">المدونة</a></li>
+<li><a class="hover:text-white transition-colors" href="#">برنامج التسويق بالعمولة</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h3 class="font-bold text-white text-lg">تابعنا</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li><a class="flex items-center gap-2 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-lg">social_leaderboard</span> فيسبوك</a></li>
+<li><a class="flex items-center gap-2 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-lg">photo_camera</span> انستغرام</a></li>
+<li><a class="flex items-center gap-2 hover:text-white transition-colors" href="#"><span class="font-bold text-lg">X</span> تويتر</a></li>
+<li><a class="flex items-center gap-2 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-lg">smart_display</span> يوتيوب</a></li>
+<li><a class="flex items-center gap-2 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-lg">chat</span> ديسكورد</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row gap-8 text-gray-400 text-xs">
+<div class="flex-1">
+<h4 class="text-white font-bold mb-1 text-sm">دريفل UAB (مشغل المنصة)</h4>
+<p>شارع نوجاردوكو 3-401، 03231،<br/>ليتوانيا</p>
+</div>
+<div class="flex-1">
+<h4 class="text-white font-bold mb-1 text-sm">ريميتكس برايفت ليمتد<br/>(مشغل المنصة)</h4>
+<p>الطابق الأول، مجمع جوبالاكريشنا،<br/>طريق ريزيدنسي، بنغالورو،<br/>كارناتاكا، 560025 الهند</p>
+</div>
+<div class="flex-[2]"></div>
+</div>
+<div class="mt-8 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-mint-green rounded flex items-center justify-center text-[#0e0e0e] font-bold text-xs">D</div>
+<span class="text-lg font-black text-cloud-white">driffle</span>
+</div>
+<div class="flex flex-wrap justify-center gap-6 text-xs text-white font-bold">
+<a class="hover:text-mint-green transition-colors" href="#">الشروط والأحكام</a>
+<a class="hover:text-mint-green transition-colors" href="#">سياسة الخصوصية</a>
+<a class="hover:text-mint-green transition-colors" href="#">سياسة الاسترجاع</a>
+<a class="hover:text-mint-green transition-colors" href="#">تفضيلات الموافقة</a>
+</div>
+<div class="text-xs text-gray-500">© 2024 Driffle Original. جميع الحقوق محفوظة.</div>
+</div>
+</div>
+</footer>
+
+</body></html>

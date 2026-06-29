@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driffle - My Orders Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&amp;family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "driffle-black": "#0C0C0C", 
+                        "driffle-layer": "#161616",
+                        "driffle-surface": "#121212",
+                        "driffle-card": "#1a1a1a",
+                        "driffle-card-hover": "#252525",
+                        "mint-green": "#00FFA3",
+                        "mint-green-hover": "#00e692",
+                        "cloud-white": "#f5f5f7",
+                        "light-gray": "#a1a1aa",
+                        "accent-red": "#ff385c",
+                        "pure-white": "#FFFFFF",
+                        "subscribe-blue": "#407BFF", 
+                        "footer-bg": "#141414",
+                        "sidebar-bg": "#161616",
+                        "sidebar-hover": "#252525",
+                        "input-bg": "#202020",
+                    },
+                    fontFamily: {
+                        sans: ["Almarai", "Tajawal", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-driffle-black text-cloud-white antialiased font-sans transition-colors duration-300;
+            }
+        }
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-driffle-black flex flex-col">
+<header class="sticky top-0 z-50 bg-[#0C0C0C] border-b border-white/5 text-white">
+<div class="max-w-[1920px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+<a class="flex items-center gap-2 flex-shrink-0" href="#">
+<div class="w-8 h-8 bg-mint-green rounded flex items-center justify-center text-[#0e0e0e] font-black text-xl">D</div>
+<span class="text-xl font-extrabold tracking-tighter text-pure-white">driffle</span>
+</a>
+<div class="flex items-center gap-5 text-sm font-medium">
+<button class="p-2 hover:bg-white/10 rounded-full transition-colors group text-pure-white" onclick="document.documentElement.classList.toggle('dark')" title="تبديل الوضع">
+<span class="material-symbols-outlined text-[20px]">light_mode</span>
+</button>
+<div class="flex items-center gap-3 border-r border-white/10 pr-5 mr-2">
+<div class="text-right hidden sm:block">
+<p class="text-xs text-gray-400">الرصيد</p>
+<p class="text-sm font-bold text-mint-green">0.00 ر.س</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-mint-green to-blue-500 flex items-center justify-center text-black font-bold text-xs">
+                       MD
+                   </div>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 max-w-[1920px] mx-auto w-full">
+<aside class="w-64 hidden lg:flex flex-col bg-[#0C0C0C] border-l border-white/5 h-[calc(100vh-64px)] sticky top-16 overflow-y-auto">
+<div class="p-4 space-y-1">
+<div class="mb-6 px-2">
+<div class="text-xs text-gray-500 font-bold mb-2 uppercase tracking-wider">حسابي</div>
+<button class="w-full flex items-center justify-between p-2 hover:bg-white/5 rounded-lg text-gray-300 hover:text-white transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+<span class="font-medium text-sm">الملف الشخصي</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-gray-500 group-hover:text-white">expand_more</span>
+</button>
+</div>
+<div class="border-t border-white/5 my-2"></div>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">sports_esports</span>
+<span class="text-sm font-bold">مكتبتي</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-bold">المحفظة</span>
+</div>
+<span class="text-xs bg-white/10 px-1.5 py-0.5 rounded text-gray-400">€0.00</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white/10 text-mint-green rounded-lg transition-colors relative" href="#">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-mint-green rounded-l-full"></div>
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="text-sm font-bold">طلباتي</span>
+</a>
+<a class="flex items-center justify-between px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+<span class="text-sm font-bold">الجملة</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-subscribe-blue text-white text-[10px] font-bold px-1.5 py-0.5 rounded">جديد</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</a>
+</div>
+</aside>
+<main class="flex-1 bg-driffle-layer p-6 lg:p-10 min-h-[calc(100vh-64px)]">
+<div class="max-w-5xl mx-auto">
+<div class="mb-8">
+<h1 class="text-2xl font-black text-white mb-6">طلباتي</h1>
+<div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+<div class="relative w-full md:max-w-md">
+<span class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-500 text-[20px]">search</span>
+</span>
+<input class="w-full bg-[#202020] border border-white/5 text-white text-sm rounded-lg focus:ring-1 focus:ring-mint-green focus:border-mint-green block w-full pr-10 p-2.5 placeholder-gray-500" placeholder="ابحث حسب اسم المنتج" type="text"/>
+</div>
+<button class="w-full md:w-auto flex items-center justify-center gap-2 bg-[#202020] border border-white/5 hover:bg-[#2a2a2a] text-white px-4 py-2.5 rounded-lg text-sm font-medium transition-colors">
+<span>تاريخ الطلب</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-12 border-b border-white/5 pb-1">
+<button class="bg-white text-black font-bold px-4 py-2 rounded text-sm hover:bg-gray-200 transition-colors">
+                        كل الطلبات
+                    </button>
+<button class="bg-[#202020] border border-white/5 text-gray-400 font-medium px-4 py-2 rounded text-sm hover:text-white hover:bg-[#2a2a2a] transition-colors">
+                        الطلبات الناجحة
+                    </button>
+<button class="bg-[#202020] border border-white/5 text-gray-400 font-medium px-4 py-2 rounded text-sm hover:text-white hover:bg-[#2a2a2a] transition-colors">
+                        الطلبات الملغاة والمستردة
+                    </button>
+<button class="bg-[#202020] border border-white/5 text-gray-400 font-medium px-4 py-2 rounded text-sm hover:text-white hover:bg-[#2a2a2a] transition-colors">
+                        الطلبات المعلقة
+                    </button>
+</div>
+<div class="flex flex-col items-center justify-center py-16 text-center">
+<div class="mb-8 relative w-48 h-48 opacity-90">
+<div class="flex items-end justify-center gap-1 absolute bottom-24 w-full px-8">
+<div class="w-3 h-14 bg-blue-400/80 rounded-sm"></div>
+<div class="w-3 h-14 bg-blue-400/60 rounded-sm"></div>
+<div class="w-3 h-14 bg-blue-400/40 rounded-sm"></div>
+<div class="w-3 h-16 bg-blue-500/90 rounded-sm transform rotate-12 origin-bottom-right ml-1"></div>
+<div class="w-3 h-14 bg-blue-400/70 rounded-sm ml-2"></div>
+<div class="w-3 h-14 bg-blue-400/50 rounded-sm"></div>
+<div class="w-4 h-16 bg-red-500 rounded-sm ml-4"></div>
+<div class="w-3 h-14 bg-blue-200 rounded-sm"></div>
+</div>
+<div class="absolute bottom-24 w-full h-1 bg-gray-600 rounded"></div>
+<div class="flex items-end justify-center gap-1 absolute bottom-4 w-full px-6">
+<div class="w-3 h-12 bg-blue-600/80 rounded-sm"></div>
+<div class="w-4 h-14 bg-red-500 rounded-sm"></div>
+<div class="w-3 h-14 bg-red-400/80 rounded-sm"></div>
+<div class="w-3 h-12 bg-red-600/70 rounded-sm"></div>
+<div class="w-3 h-12 bg-blue-300 rounded-sm ml-2"></div>
+<div class="w-3 h-12 bg-blue-300/80 rounded-sm"></div>
+<div class="w-4 h-16 bg-blue-500 rounded-sm transform -rotate-12 origin-bottom-left ml-2"></div>
+<div class="w-8 h-14 bg-blue-400/90 rounded-sm ml-1"></div>
+</div>
+<div class="absolute bottom-4 w-full h-1 bg-gray-600 rounded"></div>
+</div>
+<h2 class="text-2xl font-black text-white mb-2">لم يتم العثور على طلبات</h2>
+<p class="text-gray-400 mb-8 text-sm">استمر وأضف بعض الأشياء الرائعة إليها.</p>
+<a class="inline-flex items-center gap-2 bg-subscribe-blue hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-lg transition-colors shadow-lg shadow-blue-500/20" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+                        الذهاب إلى المتجر
+                    </a>
+</div>
+</div>
+</main>
+</div>
+<footer class="bg-footer-bg text-white border-t border-white/5 font-sans z-10 relative mt-auto">
+<div class="max-w-[1440px] mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+<div class="flex items-center gap-6">
+<span>© 2024 Driffle Original. جميع الحقوق محفوظة.</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hover:text-mint-green transition-colors" href="#">الشروط والأحكام</a>
+<a class="hover:text-mint-green transition-colors" href="#">سياسة الخصوصية</a>
+<a class="hover:text-mint-green transition-colors" href="#">مساعدة</a>
+</div>
+</div>
+</footer>
+
+</body></html>

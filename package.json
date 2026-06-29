@@ -1,0 +1,25 @@
+{
+    "name": "loo2-theme",
+    "version": "1.0.0",
+    "description": "قالب loo2 - متجر ألعاب WooCommerce",
+    "scripts": {
+        "dev": "npx tailwindcss -i ./assets/css/app.css -o ./style.css --watch",
+        "build": "npx tailwindcss -i ./assets/css/app.css -o ./style.css --minify",
+        "build:js": "esbuild js/theme.js --bundle --minify --outfile=js/theme.min.js"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.7",
+        "@tailwindcss/typography": "^0.5.10",
+        "autoprefixer": "^10.4.16",
+        "esbuild": "^0.19.0",
+        "postcss": "^8.4.32",
+        "tailwindcss": "^3.4.0"
+    },
+    "browserslist": [
+        "defaults",
+        "not IE 11"
+    ],
+    "dependencies": {
+        "@fontsource/onest": "^5.2.11"
+    }
+}

@@ -1,0 +1,866 @@
+/*!
+Theme Name: loo2
+Theme URI: https://loo2.com
+Description: قالب متجر ألعاب احترافي مبني على WooCommerce مع تصميم حديث ودعم RTL
+Version: 1.0.0
+Author: Mohamed Abdulwahed
+Author URI: https://moweb.pro
+Text Domain: loo2
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: LICENSE
+*/
+@import "@fontsource/onest";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   Base Styles
+   ================================ */
+@layer base {
+    html {
+        @apply scroll-smooth;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    body {
+        @apply bg-cloud-white text-driffle-black antialiased font-sans transition-colors duration-300;
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .dark body,
+    html.dark body {
+        @apply bg-driffle-black text-cloud-white;
+    }
+
+    /* Ensure sticky header always stays on top */
+    #masthead {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 9999 !important;
+    }
+
+    /* Ensure main content doesn't overlap header */
+    main,
+    .site-main,
+    section {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* ================================
+   WooCommerce My Account Navigation
+   ================================ */
+.woocommerce-account a {
+    text-decoration: none !important;
+}
+
+.woocommerce-account a:hover {
+    text-decoration: none !important;
+}
+
+/* ================================
+   Custom Scrollbar
+   ================================ */
+@layer utilities {
+    .hide-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hide-scroll {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+        @apply bg-driffle-card;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+        @apply bg-gray-600 rounded;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-500;
+    }
+}
+
+/* ================================
+   Component Styles
+   ================================ */
+@layer components {
+
+    /* Container */
+    .container-loo2 {
+        @apply max-w-container mx-auto px-6;
+    }
+
+    /* Mint Glow Effect */
+    .mint-glow {
+        @apply transition-shadow duration-300;
+    }
+
+    .mint-glow:hover {
+        box-shadow: 0 0 15px rgba(0, 255, 163, 0.08);
+    }
+
+    /* Button Primary */
+    .btn-primary {
+        @apply bg-mint-green hover:bg-mint-green-hover text-driffle-black font-bold px-8 py-3 rounded-full transition-all shadow-lg;
+    }
+
+    /* Button Secondary */
+    .btn-secondary {
+        @apply bg-white/10 hover:bg-white hover:text-driffle-black text-cloud-white px-6 py-2 rounded-full font-bold text-sm transition-all border border-white/20;
+    }
+
+    /* Card */
+    .card {
+        @apply bg-white dark:bg-driffle-card rounded-xl border border-gray-200 dark:border-white/5 transition-all;
+    }
+
+    .card:hover {
+        @apply bg-gray-50 dark:bg-driffle-card-hover border-mint-green/50;
+    }
+
+    /* Product Card */
+    .product-card {
+        @apply cursor-pointer flex flex-col h-full;
+    }
+
+    /* Badge */
+    .badge {
+        @apply text-2xs font-black px-2 py-0.5 rounded uppercase;
+    }
+
+    .badge-discount {
+        @apply badge bg-accent-red text-white;
+    }
+
+    .badge-region {
+        @apply badge bg-driffle-black/80 text-cloud-white backdrop-blur-md border border-white/10;
+    }
+
+    .badge-type {
+        @apply badge bg-mint-green text-driffle-black;
+    }
+
+    /* Section Header */
+    .section-header {
+        @apply flex items-center justify-between mb-8;
+    }
+
+    .section-title {
+        @apply text-3xl font-black text-driffle-black dark:text-pure-white tracking-tight;
+    }
+
+    /* Nav Arrows */
+    .nav-arrow {
+        @apply w-10 h-10 rounded-full border border-gray-300 dark:border-white/10 flex items-center justify-center text-driffle-black dark:text-cloud-white hover:bg-mint-green hover:border-mint-green hover:text-driffle-black transition-all;
+    }
+
+    /* Platform Card */
+    .platform-card {
+        @apply w-48 h-24 rounded-lg flex items-center justify-center hover:scale-105 transition-transform duration-300 relative overflow-hidden shadow-lg;
+    }
+
+    /* Category Card */
+    .category-card {
+        @apply w-36 h-28 bg-gray-200 dark:bg-driffle-card rounded-xl flex flex-col items-center justify-center gap-3 hover:bg-gray-300 dark:hover:bg-driffle-card-hover hover:scale-105 transition-all duration-300;
+    }
+
+    /* Form Input */
+    .input-search {
+        @apply block w-full pr-12 pl-4 py-2.5 border-none rounded-full leading-5 bg-white text-driffle-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-mint-green focus:border-transparent transition-all shadow-md font-medium;
+    }
+
+    /* Newsletter Input */
+    .input-newsletter {
+        @apply w-full px-6 py-3.5 rounded-lg border border-gray-200 dark:border-transparent bg-white text-driffle-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-subscribe-blue;
+    }
+}
+
+/* ================================
+   RTL Support
+   ================================ */
+[dir="rtl"] .splide__arrow--prev {
+    left: auto;
+    right: 1rem;
+}
+
+[dir="rtl"] .splide__arrow--next {
+    right: auto;
+    left: 1rem;
+}
+
+/* ================================
+   WooCommerce Overrides
+   ================================ */
+.woocommerce form .form-row {
+    @apply mb-4 w-full;
+}
+
+.woocommerce form .form-row label {
+    @apply block text-gray-400 text-sm font-medium mb-3;
+}
+
+.woocommerce form .form-row .required {
+    @apply text-red-500 no-underline inline-block;
+}
+
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row select,
+.woocommerce form .form-row textarea {
+    @apply w-full bg-[#1a1a1a] border border-[#333333] rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-mint-green focus:border-mint-green transition-all mb-2;
+}
+
+/* SelectWoo / Select2 Overrides */
+.select2-container--default .select2-selection--single {
+    @apply bg-[#1a1a1a] border-[#333333] rounded-lg h-[46px] flex items-center;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    @apply text-white;
+}
+
+.select2-dropdown {
+    @apply bg-[#1a1a1a] border border-[#333333];
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted[aria-selected]:hover {
+    @apply bg-mint-green text-driffle-black;
+}
+
+.select2-container--default .select2-results__option[aria-selected=true] {
+    @apply bg-white/10 text-white;
+}
+
+.woocommerce ul.products {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4;
+}
+
+.woocommerce ul.products li.product {
+    @apply w-full m-0;
+}
+
+/* ================================
+   Splide Custom Styles
+   ================================ */
+.splide__arrow {
+    @apply bg-white/10 hover:bg-mint-green text-cloud-white hover:text-driffle-black backdrop-blur-xl border border-white/10 w-12 h-12;
+}
+
+.splide__arrow svg {
+    @apply w-5 h-5;
+}
+
+.splide__pagination__page {
+    @apply bg-white/30;
+}
+
+.splide__pagination__page.is-active {
+    @apply bg-mint-green;
+}
+
+/* RTL Specific fixes */
+.rtl .order-1 {
+    order: 1;
+}
+
+.rtl .order-2 {
+    order: 2;
+}
+
+.rtl .order-3 {
+    order: 3;
+}
+
+/* ================================
+   Filter Everything — Redesigned (Competitor Style)
+   ================================ */
+@layer components {
+
+    /* ── Container ── */
+    .wpc-filters-widget-primary,
+    .wpc-filter-widget,
+    .widget_wpc_filters_widget {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .custom-filter-container {
+        background: #141414 !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        padding: 20px !important;
+    }
+
+    /* ── Section separators ── */
+    .custom-filter-container .wpc-filters-section,
+    .filter-everything-wrapper .wpc-filters-section {
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+        margin: 0 !important;
+    }
+
+    /* First section = search field → no top border */
+    .custom-filter-container .wpc-filter-layout-search-field,
+    .filter-everything-wrapper .wpc-filter-layout-search-field {
+        border-top: none !important;
+        padding-top: 0 !important;
+    }
+
+    .custom-filter-container .wpc-filters-section:last-child,
+    .filter-everything-wrapper .wpc-filters-section:last-child {
+        padding-bottom: 0 !important;
+    }
+
+    /* ── Section title ── */
+    .wpc-filter-header {
+        width: 100% !important;
+        margin-bottom: 0 !important;
+    }
+
+    .wpc-filter-title {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-direction: row-reverse !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #ffffff !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em !important;
+        text-align: right !important;
+        cursor: pointer !important;
+    }
+
+    /* Chevron on dropdown titles */
+    .wpc-filter-layout-dropdown .wpc-filter-title::after {
+        content: "";
+        display: inline-block !important;
+        width: 16px !important;
+        height: 16px !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Content spacing */
+    .wpc-filter-content {
+        padding-top: 12px !important;
+    }
+
+    /* ── Search Field (no border) ── */
+    .wpc-filter-layout-search-field .wpc-filters-section {
+        border-top: none !important;
+        padding-top: 0 !important;
+    }
+
+    .wpc-search-field-wrapper {
+        position: relative !important;
+    }
+
+    .custom-filter-container .wpc-search-field-wrapper input[type="text"].wpc-search-field,
+    .filter-everything-wrapper .wpc-search-field-wrapper input[type="text"].wpc-search-field {
+        width: 100% !important;
+        background: #1a1a1a !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 10px 14px 10px 38px !important;
+        color: #fff !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        text-align: right !important;
+        outline: none !important;
+        box-shadow: none !important;
+        transition: background 0.2s !important;
+    }
+
+    .custom-filter-container .wpc-search-field-wrapper input[type="text"].wpc-search-field::placeholder,
+    .filter-everything-wrapper .wpc-search-field-wrapper input[type="text"].wpc-search-field::placeholder {
+        color: rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .custom-filter-container .wpc-search-field-wrapper input[type="text"].wpc-search-field:hover,
+    .custom-filter-container .wpc-search-field-wrapper input[type="text"].wpc-search-field:focus,
+    .filter-everything-wrapper .wpc-search-field-wrapper input[type="text"].wpc-search-field:hover,
+    .filter-everything-wrapper .wpc-search-field-wrapper input[type="text"].wpc-search-field:focus {
+        background: #222 !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .wpc-search-icon {
+        position: absolute !important;
+        left: 12px !important;
+        right: auto !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 16px !important;
+        height: 16px !important;
+        z-index: 2 !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: contain !important;
+    }
+
+    /* ── Checkboxes (Stock) ── */
+    .wpc-checkbox-item {
+        display: flex !important;
+        justify-content: flex-end !important;
+        margin-bottom: 10px !important;
+    }
+
+    .wpc-checkbox-item:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    .wpc-term-item-content-wrapper {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .wpc-term-item-content-wrapper label {
+        display: flex !important;
+        align-items: center !important;
+        flex-direction: row-reverse !important;
+        width: 100% !important;
+        cursor: pointer !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 10px !important;
+    }
+
+    .wpc-checkbox-item input[type="checkbox"] {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px !important;
+        background: #1e1e1e !important;
+        border: 1.5px solid #333 !important;
+        border-radius: 4px !important;
+        cursor: pointer !important;
+        position: relative !important;
+        flex-shrink: 0 !important;
+        transition: all 0.15s !important;
+        margin: 0 !important;
+    }
+
+    .wpc-checkbox-item input[type="checkbox"]:hover {
+        border-color: #555 !important;
+        background: #242424 !important;
+    }
+
+    .wpc-checkbox-item input[type="checkbox"]:checked {
+        background: #3b82f6 !important;
+        border-color: #3b82f6 !important;
+    }
+
+    .wpc-checkbox-item input[type="checkbox"]:checked::after {
+        content: "" !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        width: 5px !important;
+        height: 9px !important;
+        border: 2px solid #fff !important;
+        border-top: none !important;
+        border-left: none !important;
+        transform: translate(-50%, -60%) rotate(45deg) !important;
+    }
+
+    /* "In stock" label → تعريب */
+    .wpc-filter-_stock_status .wpc-filter-link,
+    .wpc-filter-_stock_status .wpc-term-name {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        text-align: right !important;
+    }
+
+    /* Override "In stock" text via CSS */
+    a.wpc-filter-link[href*="instock"] {
+        font-size: 0 !important;
+        color: transparent !important;
+    }
+
+    a.wpc-filter-link[href*="instock"]::after {
+        content: "إخفاء المنتجات غير المتوفرة" !important;
+        font-size: 13px !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        font-weight: 600 !important;
+    }
+
+    .wpc-term-count {
+        display: none !important;
+    }
+
+    /* ── Price Range (no border) ── */
+    .wpc-filters-range-wrapper {
+        display: flex !important;
+        align-items: center !important;
+        flex-direction: row-reverse !important;
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+        position: relative !important;
+    }
+
+    .wpc-filters-range-column {
+        flex: 1 !important;
+        width: auto !important;
+    }
+
+    .custom-filter-container .wpc-filters-range-inputs input[type="number"],
+    .filter-everything-wrapper .wpc-filters-range-inputs input[type="number"] {
+        width: 100% !important;
+        background: #1a1a1a !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 9px 10px !important;
+        color: #fff !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        text-align: center !important;
+        outline: none !important;
+        box-shadow: none !important;
+        -moz-appearance: textfield !important;
+        appearance: textfield !important;
+        transition: background 0.2s !important;
+    }
+
+    .custom-filter-container .wpc-filters-range-inputs input[type="number"]::-webkit-inner-spin-button,
+    .custom-filter-container .wpc-filters-range-inputs input[type="number"]::-webkit-outer-spin-button,
+    .filter-everything-wrapper .wpc-filters-range-inputs input[type="number"]::-webkit-inner-spin-button,
+    .filter-everything-wrapper .wpc-filters-range-inputs input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none !important;
+    }
+
+    .custom-filter-container .wpc-filters-range-inputs input[type="number"]:hover,
+    .custom-filter-container .wpc-filters-range-inputs input[type="number"]:focus,
+    .filter-everything-wrapper .wpc-filters-range-inputs input[type="number"]:hover,
+    .filter-everything-wrapper .wpc-filters-range-inputs input[type="number"]:focus {
+        background: #222 !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .wpc-filters-range-wrapper::after {
+        content: "—" !important;
+        color: #555 !important;
+        font-size: 12px !important;
+        position: static !important;
+        transform: none !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Slider */
+    .wpc-filters-range-slider-wrapper {
+        display: block !important;
+        margin-top: 4px !important;
+        padding: 0 2px !important;
+    }
+
+    .wpc-filters-range-slider-wrapper .ui-slider-horizontal {
+        height: 4px !important;
+        background: #2a2a2a !important;
+        border: none !important;
+        border-radius: 999px !important;
+    }
+
+    .wpc-filters-range-slider-wrapper .ui-slider-range {
+        background: #1DB954 !important;
+        border-radius: 999px !important;
+    }
+
+    .wpc-filters-range-slider-wrapper .ui-slider-handle {
+        width: 14px !important;
+        height: 14px !important;
+        background: #fff !important;
+        border: none !important;
+        border-radius: 50% !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        margin-left: -7px !important;
+        outline: none !important;
+        cursor: pointer !important;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    /* ── Select2 Dropdowns ── */
+    .wpc-filter-content select {
+        display: none !important;
+    }
+
+    .wpc-filter-content .select2-container {
+        width: 100% !important;
+    }
+
+    .wpc-filter-content .select2-container .select2-selection--single {
+        background: transparent !important;
+        border: none !important;
+        height: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .wpc-filter-content .select2-container[dir="rtl"] .select2-selection--single .select2-selection__rendered {
+        color: rgba(255, 255, 255, 0.55) !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        text-align: right !important;
+        padding-right: 0 !important;
+        padding-left: 24px !important;
+        line-height: normal !important;
+        width: 100% !important;
+    }
+
+    .wpc-filter-content .select2-container[dir="rtl"] .select2-selection--single .select2-selection__arrow {
+        position: absolute !important;
+        left: 0 !important;
+        right: auto !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        height: 100% !important;
+        width: 20px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .wpc-filter-content .select2-container[dir="rtl"] .select2-selection--single .select2-selection__arrow b {
+        display: block !important;
+        width: 14px !important;
+        height: 14px !important;
+        border: none !important;
+        margin: 0 !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-size: contain !important;
+        background-position: center !important;
+    }
+
+    .wpc-filter-content .select2-dropdown {
+        background: #1a1a1a !important;
+        border: 1px solid #2a2a2a !important;
+        border-radius: 8px !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+        margin-top: 4px !important;
+        overflow: hidden !important;
+    }
+
+    .wpc-filter-content .select2-results__option {
+        color: rgba(255, 255, 255, 0.7) !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        padding: 10px 14px !important;
+        text-align: right !important;
+        transition: background 0.15s !important;
+    }
+
+    .wpc-filter-content .select2-results__option--highlighted[aria-selected],
+    .wpc-filter-content .select2-results__option:hover {
+        background: rgba(255, 255, 255, 0.05) !important;
+        color: #fff !important;
+    }
+
+    .wpc-filter-content .select2-results__option[aria-selected="true"] {
+        background: rgba(29, 185, 84, 0.08) !important;
+        color: #1DB954 !important;
+        font-weight: 700 !important;
+    }
+
+    /* ── Hide controls & edit link ── */
+    .wpc-filters-widget-controls-wrapper,
+    .wpc-open-close-filters-button,
+    .wpc-edit-filter-set {
+        display: none !important;
+    }
+
+    /* ── Shop layout grid ── */
+    @media (min-width: 1024px) {
+        .shop-layout-grid {
+            grid-template-columns: 20% 1fr !important;
+        }
+
+        .shop-layout-grid>aside {
+            grid-column: auto !important;
+        }
+
+        .shop-layout-grid>div {
+            grid-column: auto !important;
+        }
+    }
+
+    /* Select2 Options small */
+    .sidebar .widget .wpc-filter-everything-dropdown li.select2-results__option,
+    .wpc-filter-everything-dropdown .select2-results__option {
+        font-size: 12px;
+        padding: 5px 16px;
+    }
+}
+
+/* ================================
+   Mobile Filter Drawer
+   ================================ */
+.mobile-filter-drawer {
+    bottom: -100vh;
+    transition: bottom 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: bottom;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-filter-drawer.is-open {
+    bottom: 0;
+}
+
+/* Scrollbar for mobile filter content */
+.mobile-filter-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.mobile-filter-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.mobile-filter-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+}
+
+/* Adjust filter sections inside mobile drawer */
+#mobile-filter-drawer .wpc-filters-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+}
+
+#mobile-filter-drawer .wpc-filter-layout-search-field {
+    border-top: none !important;
+    padding-top: 0 !important;
+}
+
+/* ================================
+   WooCommerce Thank You / Order Received
+   ================================ */
+.woocommerce-order {
+    @apply max-w-4xl mx-auto p-6 md:p-8 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-2xl shadow-xl mt-8 mb-16;
+}
+
+.woocommerce-notice.woocommerce-thankyou-order-received {
+    @apply bg-mint-green/10 text-mint-green border border-mint-green/20 p-5 rounded-xl mb-8 font-bold text-center text-lg md:text-xl flex items-center justify-center gap-3 w-full bg-[#1a1a1a] dark:bg-mint-green/10;
+}
+
+.woocommerce-order-overview {
+    @apply grid grid-cols-1 md:grid-cols-4 gap-4 p-0 mb-10 list-none !important;
+}
+
+.woocommerce-order-overview li {
+    @apply p-5 bg-gray-50 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-xl flex flex-col items-start justify-center text-gray-500 dark:text-white/70 text-sm;
+}
+
+[dir="rtl"] .woocommerce-order-overview li {
+    @apply items-start;
+}
+
+.woocommerce-order-overview li strong {
+    @apply block mt-2 text-driffle-black dark:text-white font-bold text-[1rem] leading-tight md:text-lg break-words w-full;
+}
+
+.woocommerce-order-overview li.method strong {
+    @apply text-mint-green text-sm md:text-base;
+}
+
+.woocommerce-order>p {
+    @apply text-gray-600 dark:text-white/80 text-center mb-8 bg-gray-50 dark:bg-[#222] p-4 rounded-xl border border-gray-200 dark:border-[#333];
+}
+
+.woocommerce-order-details {
+    @apply mt-10;
+}
+
+.woocommerce-order-details__title,
+.woocommerce-column__title {
+    @apply text-2xl font-bold text-driffle-black dark:text-white mb-6 pb-4 border-b border-gray-200 dark:border-[#333] flex items-center gap-2;
+}
+
+.woocommerce-table--order-details {
+    @apply w-full border-collapse mb-10 overflow-hidden rounded-xl border border-gray-200 dark:border-[#333];
+}
+
+.woocommerce-table--order-details thead th {
+    @apply p-4 bg-gray-50 dark:bg-[#222] text-gray-600 dark:text-white/80 font-bold border-b border-gray-200 dark:border-[#333];
+}
+
+.woocommerce-table--order-details tbody td {
+    @apply p-4 border-b border-gray-200 dark:border-[#333] bg-white dark:bg-[#1a1a1a] text-driffle-black dark:text-white;
+}
+
+[dir="rtl"] .woocommerce-table--order-details th,
+[dir="rtl"] .woocommerce-table--order-details td {
+    @apply text-right;
+}
+
+.woocommerce-table--order-details .product-name a {
+    @apply text-mint-green hover:text-driffle-black dark:hover:text-white transition-colors font-medium;
+}
+
+.woocommerce-table--order-details .product-quantity {
+    @apply text-gray-400 dark:text-white/60 mr-2;
+}
+
+.woocommerce-table--order-details tfoot tr th {
+    @apply p-4 bg-gray-50 dark:bg-[#222] text-gray-600 dark:text-white/80 font-medium border-b border-gray-200 dark:border-[#333] text-right;
+}
+
+.woocommerce-table--order-details tfoot tr td {
+    @apply p-4 bg-white dark:bg-[#1a1a1a] border-b border-gray-200 dark:border-[#333] font-bold text-driffle-black dark:text-white;
+}
+
+.woocommerce-table--order-details tfoot tr:last-child th,
+.woocommerce-table--order-details tfoot tr:last-child td {
+    @apply border-b-0;
+}
+
+.woocommerce-customer-details {
+    @apply mt-10;
+}
+
+.woocommerce-customer-details address {
+    @apply p-6 bg-gray-50 dark:bg-[#222] border border-gray-200 dark:border-[#333] rounded-xl not-italic text-gray-600 dark:text-white/90 leading-relaxed max-w-lg shadow-sm font-medium;
+}
+
+.woocommerce-customer-details--email {
+    @apply block mt-3 text-mint-green font-semibold;
+}
+
+.woocommerce-customer-details--phone {
+    @apply block mt-1 text-gray-500 dark:text-white/70;
+}
