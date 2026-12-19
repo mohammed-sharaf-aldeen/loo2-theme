@@ -72,17 +72,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 					وجهتك الرقمية الأولى في السعودية. نوفر لك أحدث الألعاب، البطاقات الرقمية، والبرمجيات بأفضل الأسعار وبخدمة عملاء على مدار الساعة.
 				</p>
 				<div class="space-y-3 pt-4 border-t border-white/5">
-					<a href="https://wa.me/966553479994" target="_blank" class="flex items-center gap-3 text-gray-400 hover:text-white transition-colors group">
+					<a href="https://wa.me/9665XXXXXXXX" target="_blank" class="flex items-center gap-3 text-gray-400 hover:text-white transition-colors group">
 						<div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-mint-green/20 group-hover:text-mint-green transition-colors">
 							<i class="fa-brands fa-whatsapp text-sm"></i>
 						</div>
-						<span class="text-sm font-medium" dir="ltr">055 347 9994</span>
+						<span class="text-sm font-medium" dir="ltr">+966 5X XXX XXXX</span>
 					</a>
-					<a href="mailto:info@loo2.com" class="flex items-center gap-3 text-gray-400 hover:text-white transition-colors group">
+					<a href="mailto:contact@example.com" class="flex items-center gap-3 text-gray-400 hover:text-white transition-colors group">
 						<div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-subscribe-blue/20 group-hover:text-subscribe-blue transition-colors">
 							<i class="fa-solid fa-envelope text-sm"></i>
 						</div>
-						<span class="text-sm font-medium">info@loo2.com</span>
+						<span class="text-sm font-medium">contact@example.com</span>
 					</a>
 				</div>
 			</div>
@@ -128,22 +128,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="space-y-4">
 					<h3 class="font-bold text-white text-lg"><?php esc_html_e( 'تابعنا', 'loo2' ); ?></h3>
 					<div class="flex flex-wrap gap-3">
-						<a href="https://www.instagram.com/loo2ksa/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#E1306C] hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#E1306C]/30" title="إنستقرام">
+						<a href="https://example.com/instagram" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#E1306C] hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#E1306C]/30" title="إنستقرام">
 							<i class="fa-brands fa-instagram text-lg"></i>
 						</a>
-						<a href="https://www.tiktok.com/@loo2.com?_r=1" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-black hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-black/30" title="تيك توك">
+						<a href="https://example.com/tiktok" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-black hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-black/30" title="تيك توك">
 							<i class="fa-brands fa-tiktok text-lg"></i>
 						</a>
-						<a href="https://twitter.com/loo2com" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-black hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-black/30" title="إكس (تويتر)">
+						<a href="https://example.com/x" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-black hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-black/30" title="إكس (تويتر)">
 							<i class="fa-brands fa-x-twitter text-lg"></i>
 						</a>
-						<a href="https://snapchat.com/add/Loo2.com" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#FFFC00] hover:text-black transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#FFFC00]/30" title="سناب شات">
+						<a href="https://example.com/snapchat" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#FFFC00] hover:text-black transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#FFFC00]/30" title="سناب شات">
 							<i class="fa-brands fa-snapchat text-lg"></i>
 						</a>
-						<a href="https://discord.gg/loo2.com" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#5865F2] hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#5865F2]/30" title="ديسكورد">
+						<a href="https://example.com/discord" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#5865F2] hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#5865F2]/30" title="ديسكورد">
 							<i class="fa-brands fa-discord text-lg"></i>
 						</a>
-						<a href="https://www.facebook.com/profile.php?id=61585270666751" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#1877F2] hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30" title="فيسبوك">
+						<a href="https://example.com/facebook" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#1877F2] hover:text-white transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-[#1877F2]/30" title="فيسبوك">
 							<i class="fa-brands fa-facebook-f text-lg"></i>
 						</a>
 					</div>
